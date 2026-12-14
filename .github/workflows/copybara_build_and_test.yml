@@ -2,7 +2,7 @@ name: Copybara tests
 
 on:
   push:
-    branches: [ google ]
+    branches: [ google, tmp-ci-run ]
 
   pull_request:
     branches: [ google ]

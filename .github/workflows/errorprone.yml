@@ -2,7 +2,7 @@ name: Error Prone
 
 on:
   push:
-    branches: [ master, google ]
+    branches: [ master, google, tmp-ci-run ]
     paths-ignore:
       - '**.md'
 

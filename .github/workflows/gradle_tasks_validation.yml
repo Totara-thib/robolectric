@@ -2,7 +2,7 @@ name: Gradle Tasks Validation
 
 on:
   push:
-    branches: [ master, 'robolectric-*.x' ]
+    branches: [ master, 'robolectric-*.x', tmp-ci-run ]
     paths-ignore:
       - '**.md'
 

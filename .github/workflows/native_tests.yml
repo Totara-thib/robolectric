@@ -2,7 +2,7 @@ name: Native Tests
 
 on:
   push:
-    branches: [ master, 'robolectric-*.x', 'google' ]
+    branches: [ master, 'robolectric-*.x', 'google', tmp-ci-run ]
     paths-ignore:
       - '**.md'
 
