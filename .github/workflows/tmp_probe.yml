@@ -1,0 +1,72 @@
+# Throwaway probe: job setup of the release, cherry-pick and sync workflows' actions under the
+# lockfile, with every real step stubbed. Never merged.
+name: tmp probe
+
+on:
+  push:
+    branches: [ tmp-ci-run ]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - name: git ls-remote on origin without stored credentials
+        run: |
+          set -x
+          git config --list --show-origin | grep -ci 'extraheader\|includeif' || true
+          git ls-remote --exit-code --heads origin master
+          set +e
+          git ls-remote --exit-code --heads origin robolectric-0.0.x
+          echo "missing branch exit code: $?"
+
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up JDK
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version-file: .github/.java-version
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          cache-disabled: true
+      - run: echo stubbed
+
+  check-staged:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: 'platform-tools'
+      - run: mkdir -p out && echo stub > out/x.txt
+      - name: Upload
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: probe
+          path: out/x.txt
+
+  publish-cherry-pick-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - run: echo stubbed
