@@ -37,6 +37,7 @@ jobs:
         with:
           # Empty, so the default, except when called by the release workflow.
           ref: ${{ inputs.ref }}
+          persist-credentials: false
 
       - name: Set up JDK
         uses: actions/setup-java@v6
@@ -78,6 +79,7 @@ jobs:
         with:
           # Empty, so the default, except when called by the release workflow.
           ref: ${{ inputs.ref }}
+          persist-credentials: false
 
       - name: Set up JDK
         uses: actions/setup-java@v6
@@ -123,6 +125,7 @@ jobs:
         with:
           # Empty, so the default, except when called by the release workflow.
           ref: ${{ inputs.ref }}
+          persist-credentials: false
 
       - name: Set up JDK
         uses: actions/setup-java@v6
@@ -180,6 +183,7 @@ jobs:
         with:
           # Empty, so the default, except when called by the release workflow.
           ref: ${{ inputs.ref }}
+          persist-credentials: false
 
       - name: Set up JDK
         uses: actions/setup-java@v6
@@ -232,6 +236,7 @@ jobs:
         with:
           # Empty, so the default, except when called by the release workflow.
           ref: ${{ inputs.ref }}
+          persist-credentials: false
 
       - name: Set up JDK
         uses: actions/setup-java@v6

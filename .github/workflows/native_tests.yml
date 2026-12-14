@@ -60,6 +60,7 @@ jobs:
         with:
           # Empty, so the default, except when called by the release workflow.
           ref: ${{ inputs.ref }}
+          persist-credentials: false
 
       # Only the test JVMs need this JDK. Gradle and the compilers run several times slower under
       # Rosetta 2, so they use the runner's own JDK, set up next.
