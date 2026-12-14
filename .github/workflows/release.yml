@@ -82,7 +82,7 @@ jobs:
       next-snapshot: ${{ steps.version.outputs.next-snapshot }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           fetch-tags: true
@@ -236,7 +236,7 @@ jobs:
       SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.version.outputs.sha }}
           persist-credentials: false
@@ -251,13 +251,13 @@ jobs:
           echo "tree=$(git write-tree)" >> "$GITHUB_OUTPUT"
 
       - name: Set up JDK
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: 'temurin'
           java-version-file: .github/.java-version
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@v6.5.0
         with:
           # Build the release from scratch.
           cache-disabled: true
@@ -363,12 +363,12 @@ jobs:
     runs-on: ${{ matrix.runs-on || matrix.os }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up JDK
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: 'temurin'
           java-version-file: .github/.java-version
@@ -376,7 +376,7 @@ jobs:
           architecture: ${{ matrix.java-architecture }}
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@v6.5.0
         with:
           # The android-all jars (about 2 GB) are downloaded from Maven Central, not cached.
           gradle-home-cache-excludes: |
@@ -386,7 +386,7 @@ jobs:
       # Arm's ubuntu-24.04-arm image omits the Android SDK that the x86_64 images include.
       - name: Set up Android SDK
         if: matrix.os == 'ubuntu-24.04-arm'
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v4.0.4
         with:
           packages: 'platform-tools platforms;android-36'
 
@@ -405,7 +405,7 @@ jobs:
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: release-check-${{ matrix.os }}
           path: .github/release-check/build/test-results/**/TEST-*.xml
@@ -506,7 +506,7 @@ jobs:
           exit 1
 
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.version.outputs.sha }}
 
